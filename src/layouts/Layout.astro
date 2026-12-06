@@ -1,0 +1,25 @@
+---
+import '@fontsource/vt323';
+import '../styles/global.css';
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <nav class="panel">
+      <a href="/">~/home</a>
+      <a href="https://github.com/Alihanesentas">github</a>
+    </nav>
+    <main>
+      <div class="terminal">
+        <div class="titlebar">alihan@anyone: ~</div>
+        <div class="screen"><slot /></div>
+      </div>
+    </main>
+  </body>
+</html>

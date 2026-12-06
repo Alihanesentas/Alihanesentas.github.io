@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const about = 'Computer engineer drawn to interdisciplinary projects, especially where software meets bioengineering and mechanical engineering. My main domain is automotive.';
+
+const folder = async (section: 'projects' | 'posts') => ({
+  dir: Object.fromEntries(
+    (await getCollection(section)).map((e) => [
+      `${e.id}.md`,
+      { text: e.body ?? '', url: `/${section}/${e.id}/` },
+    ]),
+  ),
+});
+
+const fs = {
+  dir: { 'about.txt': { text: about }, projects: await folder('projects'), posts: await folder('posts') },
+};
+---
+<Layout title="Alihan Esentaş · anyone">
+  <h1>Alihan Esentaş</h1>
+  <p class="subtitle">anyone</p>
+
+  <p class="cmd"><span>alihan@anyone</span>:<b>~</b>$ whoami</p>
+  <p>{about}</p>
+
+  <div id="log" aria-live="polite"></div>
+  <form id="prompt" class="cmd">
+    <label for="input"><span>alihan@anyone</span>:<b id="path">~</b>$</label>
+    <input id="input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" />
+  </form>
+
+  <aside class="clue">
+    <p># clue</p>
+    <p><b>ls</b> look around</p>
+    <p><b>cd projects</b> go in</p>
+    <p><b>cat</b> / <b>open</b> read</p>
+    <p><b>help</b> all commands</p>
+  </aside>
+
+  <script type="application/json" id="fs" set:html={JSON.stringify(fs).replace(/</g, '\\u003c')} />
+  <script>
+    import '../scripts/terminal.js';
+  </script>
+</Layout>

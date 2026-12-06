@@ -1,0 +1,40 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'VT323', monospace; font-size: 21px; line-height: 1.35;
+  background: #1d0f1c; color: #d8d8d8; min-height: 100vh; padding: 48px 16px 32px;
+}
+.panel {
+  position: fixed; inset: 0 0 auto 0; background: #111; padding: 3px 12px;
+  display: flex; justify-content: space-between; z-index: 1;
+}
+main { max-width: 780px; margin: 0 auto; }
+.terminal { background: #0c0c0c; border: 1px solid #555; border-radius: 8px 8px 0 0; overflow: hidden; box-shadow: 0 12px 40px rgb(0 0 0 / .5); }
+.titlebar { background: #2c2c2c; padding: 4px 12px; text-align: center; }
+.screen { padding: 20px; overflow-wrap: anywhere; }
+.cmd { margin: 24px 0 8px; color: #fff; }
+.cmd:first-child { margin-top: 0; }
+.cmd span { color: #8ae234; }
+.cmd b { color: #729fcf; font-weight: 400; }
+h1 { font-size: 48px; font-weight: 400; line-height: 1; color: #8ae234; }
+h2 { font-size: 28px; font-weight: 400; margin: 20px 0 8px; }
+.subtitle { font-size: 26px; color: #aaa; }
+.muted { color: #888; }
+.cursor { display: inline-block; width: .55em; height: 1em; background: #d8d8d8; vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+a { color: #729fcf; }
+.panel a { color: #d8d8d8; text-decoration: none; }
+.posts { list-style: none; }
+.posts li { display: flex; gap: 12px; flex-wrap: wrap; }
+.posts a { flex: 1; min-width: 200px; }
+article p, article ul, article ol, article pre { margin-bottom: 14px; }
+article ul, article ol { padding-left: 24px; }
+article pre { padding: 12px; overflow-x: auto; font-size: 18px; }
+article img { max-width: 100%; }
+.out { white-space: pre-wrap; }
+#prompt { display: flex; gap: .5em; margin-top: 8px; }
+#input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #fff; font: inherit; caret-color: #8ae234; }
+.clue { position: fixed; top: 48px; right: 16px; width: 190px; font-size: 18px; color: #999; border: 1px dashed #555; border-radius: 6px; padding: 8px 12px; }
+.clue b { color: #8ae234; font-weight: 400; }
+/* not enough room beside the terminal: show the clue under it */
+@media (max-width: 1220px) { .clue { position: static; width: auto; margin-top: 24px; } }
